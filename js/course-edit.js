@@ -83,6 +83,7 @@
       '<label>課程大綱<textarea id="outline" rows="6" maxlength="2000" placeholder="選填，會顯示在課程通知上">' + esc(c.outline) + '</textarea></label>' +
       '<p class="hint">標 <span class="req">*</span> 的欄位都填好後，課程狀態會變成「待發佈」；可先儲存部分資料。</p>' +
       '<button class="btn" id="saveBtn">儲存</button>' +
+      '<a class="btn secondary" href="course-import.html?no=' + encodeURIComponent(c.courseNo) + '">匯入報名表</a>' +
       '<a class="btn secondary" href="course-edit.html">回課程清單</a>' +
       '</form>';
 

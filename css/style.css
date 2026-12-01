@@ -35,6 +35,9 @@ body {
 }
 .card h2 { margin: 6px 0 10px; font-size: 19px; }
 .error-card h2 { color: var(--error); }
+.warn-card { background: #FFF8E6; color: #8A5300; }
+.warn-card p { margin: 4px 0; }
+input[type="file"] { padding: 8px; font-size: 15px; }
 
 .tabs { display: flex; gap: 8px; margin-bottom: 10px; }
 .tab {

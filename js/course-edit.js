@@ -15,7 +15,7 @@
     document.getElementById('title').textContent = '編輯課程';
     app.innerHTML =
       '<div class="tabs">' +
-      ['待補資料', '待發佈'].map(function (s) {
+      ['待補資料', '待發佈', '已發佈'].map(function (s) {
         return '<button class="tab' + (!q && s === status ? ' active' : '') + '" data-status="' + s + '">' + s + '</button>';
       }).join('') + '</div>' +
       '<form class="search" id="searchForm"><input type="search" id="q" placeholder="搜尋課程代號或名稱" value="' + esc(q) + '">' +
@@ -53,7 +53,7 @@
   }
 
   function badge(status) {
-    const cls = { '待補資料': 'warn', '待發佈': 'ok', '歷史': 'muted' }[status] || 'info';
+    const cls = { '待補資料': 'warn', '待發佈': 'ok', '已發佈': 'info', '歷史': 'muted' }[status] || 'info';
     return '<span class="badge ' + cls + '">' + esc(status || '—') + '</span>';
   }
 
@@ -85,7 +85,9 @@
       '<button class="btn" id="saveBtn">儲存</button>' +
       '<a class="btn secondary" href="course-import.html?no=' + encodeURIComponent(c.courseNo) + '">匯入報名表</a>' +
       '<a class="btn secondary" href="course-edit.html">回課程清單</a>' +
-      '</form>';
+      '</form>' +
+      '<div class="card" id="publish"><div class="loading">載入報名資料中…</div></div>';
+    loadPublish(c.courseNo);
 
     const hours = Number(c.hours);
     const updateHint = function () {
@@ -119,6 +121,7 @@
         });
         document.getElementById('status').innerHTML = badge(saved.course.status);
         App.toast('已儲存，狀態：' + saved.course.status);
+        loadPublish(c.courseNo);
       } catch (e) {
         App.toast(e.message, true);
       } finally {
@@ -126,6 +129,53 @@
         btn.textContent = '儲存';
       }
     };
+  }
+
+  // ---------- 發佈與報名狀況 ----------
+
+  async function loadPublish(no) {
+    const el = document.getElementById('publish');
+    try {
+      const r = await App.api('getRegStats', { courseNo: no });
+      const s = r.stats;
+      const published = r.status === '已發佈';
+      const canPublish = r.status === '待發佈' || published;
+      const lt = Object.keys(s.leaveTypes).map(function (k) { return k + ' ' + s.leaveTypes[k]; }).join('、');
+      el.innerHTML = '<h2>' + (published ? '報名狀況' : '發佈課程') + '</h2>' +
+        (s.targets ? '<dl class="info">' +
+          info('名單', s.targets + ' 人（指定 ' + s.designated + ' 人）') +
+          info('已綁定 LINE', r.bound + ' 人' + (r.pushed ? '，已推播 ' + r.pushed + ' 人' : '')) +
+          (published ? info('已報名', s.signed + ' 人') + info('請假', s.leave + ' 人' + (lt ? '（' + lt + '）' : '')) +
+            info('未報名', s.none + ' 人') + (s.cancelled ? info('取消報名', s.cancelled + ' 人') : '') : '') +
+          info('截止時間', r.deadline) + '</dl>'
+          : '<p class="hint" style="margin:0">尚未匯入報名表，請先按上方「匯入報名表」。</p>') +
+        (s.targets && canPublish
+          ? '<p class="hint" style="margin-top:10px">' + (published
+            ? '重新發佈只會通知尚未收過通知的人（例如之後才綁定 LINE 的人），並補上新匯入的指定人員。'
+            : '發佈後，指定人員自動列為已報名，並以 LINE 通知名單中已綁定且未標 X 的人。') + '</p>' +
+            '<button class="btn" id="publishBtn">' + (published ? '重新發佈' : '發佈課程') + '</button>'
+          : (s.targets && !canPublish ? '<p class="hint" style="margin-top:10px">請先填齊上課日期、時間、地點並儲存，才能發佈。</p>' : ''));
+      const btn = document.getElementById('publishBtn');
+      if (btn) btn.onclick = function () { publish(no, btn); };
+    } catch (e) {
+      el.innerHTML = '<p class="error-text">' + esc(e.message) + '</p>';
+    }
+  }
+
+  async function publish(no, btn) {
+    if (!window.confirm('確定要發佈並通知學員嗎？')) return;
+    btn.disabled = true;
+    btn.textContent = '發佈中…';
+    try {
+      const r = await App.api('publishCourse', { courseNo: no });
+      document.getElementById('status').innerHTML = badge('已發佈');
+      App.toast('已發佈：新增報名 ' + r.newRegs + ' 筆，推播 ' + r.pushed + ' 則' + (r.failed ? '，失敗 ' + r.failed + ' 則' : ''));
+      loadPublish(no);
+    } catch (e) {
+      App.toast(e.message, true);
+      btn.disabled = false;
+      btn.textContent = '發佈課程';
+    }
   }
 
   // 選項來自 Admin_Config.course_locations；課程原本的地點不在選項中時仍保留顯示

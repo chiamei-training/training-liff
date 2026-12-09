@@ -113,3 +113,36 @@ input:focus, textarea:focus, select:focus { outline: 2px solid var(--primary); b
 }
 #toast.show { opacity: 1; transform: none; }
 #toast.error { background: var(--error); }
+
+/* 簽到退結果 */
+.result-card { text-align: center; }
+.result-card p { margin: 4px 0; }
+.result-icon { width: 72px; height: 72px; margin: 8px auto; border-radius: 50%; color: #fff; font-size: 42px; line-height: 72px; font-weight: bold; }
+.result-icon.ok { background: #1E7B34; }
+.result-icon.error { background: var(--error); }
+.result-time { font-size: 20px; font-weight: bold; }
+
+/* QR Code 列印頁 */
+.sheet { background: #fff; margin: 0 auto 16px; padding: 24px 16px; text-align: center; border-radius: 10px; }
+.sheet-mode { display: inline-block; padding: 4px 36px; border-radius: 10px; color: #fff; font-size: 44px; font-weight: bold; letter-spacing: 8px; text-indent: 8px; }
+.sheet-in .sheet-mode { background: #1E7B34; }
+.sheet-out .sheet-mode { background: #B25500; }
+.sheet h1 { margin: 16px 0 8px; font-size: 28px; line-height: 1.3; }
+.sheet-info { margin: 6px 0; font-size: 18px; }
+.sheet .qr { width: 320px; max-width: 100%; margin: 8px auto; }
+.sheet .qr svg { display: block; width: 100%; height: auto; }
+.sheet-how { margin: 6px 0; font-size: 22px; font-weight: bold; }
+.sheet-no { margin: 8px 0 0; color: var(--muted); font-size: 14px; }
+@media print {
+  @page { size: A4 portrait; margin: 12mm; }
+  body { background: #fff; }
+  .topbar, .no-print, #toast { display: none !important; }
+  #app.print-app { max-width: none; padding: 0; }
+  .sheet { margin: 0; padding: 0; border-radius: 0; break-inside: avoid; }
+  .sheet + .sheet { break-before: page; }
+  .sheet-mode { font-size: 64px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .sheet h1 { font-size: 36px; }
+  .sheet-info { font-size: 22px; }
+  .sheet .qr { width: 130mm; }
+  .sheet-how { font-size: 28px; }
+}

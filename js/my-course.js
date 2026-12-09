@@ -47,7 +47,8 @@
       '<div class="card"><div class="item-top"><span class="code">' + esc(c.courseNo) + '</span><span id="status">' + badge(c.myStatus) + '</span></div>' +
       '<h2>' + esc(c.name) + '</h2><dl class="info">' +
       info('時間', whenText(c)) + info('地點', c.location) + info('講師', c.instructor) + info('時數', c.hours === '' ? '' : c.hours + ' 小時') +
-      info('評量', c.evalNames) + info('截止', c.deadline) + '</dl>' +
+      info('評量', c.evalNames) + info('截止', c.deadline) +
+      info('簽到', c.checkinTime) + info('簽退', c.checkoutTime) + '</dl>' +
       (c.outline ? '<p class="outline">' + esc(c.outline).replace(/\n/g, '<br>') + '</p>' : '') + '</div>' +
       '<div class="card" id="action"></div>' +
       '<a class="btn secondary" href="my-course.html">全部課程</a>';

@@ -147,8 +147,11 @@
           info('已綁定 LINE', r.bound + ' 人' + (r.pushed ? '，已推播 ' + r.pushed + ' 人' : '')) +
           (published ? info('已報名', s.signed + ' 人') + info('請假', s.leave + ' 人' + (lt ? '（' + lt + '）' : '')) +
             info('未報名', s.none + ' 人') + (s.cancelled ? info('取消報名', s.cancelled + ' 人') : '') : '') +
+          (published && r.attendance ? info('已簽到', r.attendance.checkedIn + ' 人') +
+            info('已簽退', r.attendance.checkedOut + ' 人' + (r.attendance.noCheckin ? '（' + r.attendance.noCheckin + ' 人缺簽到）' : '')) : '') +
           info('截止時間', r.deadline) + '</dl>'
           : '<p class="hint" style="margin:0">尚未匯入報名表，請先按上方「匯入報名表」。</p>') +
+        (published ? '<a class="btn secondary" href="qr-print.html?no=' + encodeURIComponent(no) + '">列印簽到／簽退 QR Code</a>' : '') +
         (s.targets && canPublish
           ? '<p class="hint" style="margin-top:10px">' + (published
             ? '重新發佈只會通知尚未收過通知的人（例如之後才綁定 LINE 的人），並補上新匯入的指定人員。'

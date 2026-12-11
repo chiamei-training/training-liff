@@ -19,7 +19,15 @@
     return !t || !t.exp || t.exp * 1000 < Date.now() + 60000;
   }
 
+  // 1 分鐘內又要重新登入，代表登入一直沒成功（例如電腦時鐘不準、瀏覽器擋 Cookie），停下來說明原因，避免無限循環
   function relogin() {
+    let last = 0;
+    try { last = Number(sessionStorage.getItem('relogin_at')) || 0; } catch (e) { }
+    if (Date.now() - last < 60000) {
+      try { sessionStorage.removeItem('relogin_at'); } catch (e) { }
+      throw new Error('LINE 登入沒有成功。請確認：\n1. 電腦的日期時間正確（Windows 設定 → 時間與語言 → 自動設定時間）\n2. 瀏覽器沒有封鎖 Cookie\n然後重新開啟此頁。');
+    }
+    try { sessionStorage.setItem('relogin_at', String(Date.now())); } catch (e) { }
     if (liff.isLoggedIn()) liff.logout();
     liff.login({ redirectUri: location.href });
   }

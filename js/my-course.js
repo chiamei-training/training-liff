@@ -3,7 +3,7 @@
   const esc = App.esc;
   const app = document.getElementById('app');
   const courseNo = new URLSearchParams(location.search).get('no');
-  const STATUS_CLASS = { '已報名': 'ok', '請假': 'warn', '已取消': 'muted', '未報名': 'info' };
+  const STATUS_CLASS = { '應出席': 'ok', '已報名': 'ok', '請假': 'warn', '已取消': 'muted', '未報名': 'info' };
 
   App.init()
     .then(function () { return courseNo ? showCourse(courseNo) : showList(); })
@@ -62,6 +62,8 @@
 
     if (c.myStatus === '請假') {
       html += '<p>已請假：' + esc(c.leaveType) + (c.leaveReason ? '<br><span class="hint">' + esc(c.leaveReason) + '</span>' : '') + '</p>';
+    } else if (c.myStatus === '應出席') {
+      html += '<p>請準時出席；不能出席請在截止前請假。</p>';
     } else if (c.myStatus === '已報名') {
       html += '<p>您已報名，請準時出席。</p>';
     } else if (c.myStatus === '已取消') {
@@ -115,7 +117,7 @@
           c.myStatus = r.myStatus;
           c.leaveType = r.leaveType;
           c.leaveReason = r.leaveReason;
-          App.toast({ '已報名': '已報名', '請假': '已送出請假', '已取消': '已取消報名' }[r.myStatus] || '已更新');
+          App.toast({ '應出席': '已取消請假', '已報名': '已報名', '請假': '已送出請假', '已取消': '已取消報名' }[r.myStatus] || '已更新');
           renderAction(c, leaveTypes);
         } catch (e) {
           App.toast(e.message, true);

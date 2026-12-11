@@ -145,17 +145,18 @@
         (s.targets ? '<dl class="info">' +
           info('名單', s.targets + ' 人（指定 ' + s.designated + ' 人）') +
           info('已綁定 LINE', r.bound + ' 人' + (r.pushed ? '，已推播 ' + r.pushed + ' 人' : '')) +
-          (published ? info('已報名', s.signed + ' 人') + info('請假', s.leave + ' 人' + (lt ? '（' + lt + '）' : '')) +
-            info('未報名', s.none + ' 人') + (s.cancelled ? info('取消報名', s.cancelled + ' 人') : '') : '') +
+          (published ? info('預計出席', s.expected + ' 人') + info('指定應出席', s.required + ' 人') +
+            info('請假', s.leave + ' 人' + (lt ? '（' + lt + '）' : '')) + info('自行報名', s.signed + ' 人') : '') +
           (published && r.attendance ? info('已簽到', r.attendance.checkedIn + ' 人') +
             info('已簽退', r.attendance.checkedOut + ' 人' + (r.attendance.noCheckin ? '（' + r.attendance.noCheckin + ' 人缺簽到）' : '')) : '') +
           info('截止時間', r.deadline) + '</dl>'
           : '<p class="hint" style="margin:0">尚未匯入報名表，請先按上方「匯入報名表」。</p>') +
-        (published ? '<a class="btn secondary" href="qr-print.html?no=' + encodeURIComponent(no) + '">列印簽到／簽退 QR Code</a>' : '') +
+        (published ? '<a class="btn secondary" href="qr-print.html?no=' + encodeURIComponent(no) + '">列印簽到／簽退 QR Code</a>' +
+          '<a class="btn secondary" href="attendance.html?no=' + encodeURIComponent(no) + '">出勤管理（補登）</a>' : '') +
         (s.targets && canPublish
           ? '<p class="hint" style="margin-top:10px">' + (published
             ? '重新發佈只會通知尚未收過通知的人（例如之後才綁定 LINE 的人），並補上新匯入的指定人員。'
-            : '發佈後，指定人員自動列為已報名，並以 LINE 通知名單中已綁定且未標 X 的人。') + '</p>' +
+            : '發佈後以 LINE 通知名單中已綁定且未標 X 的人。指定人員為應出席，不能來需請假；其他人可自行報名。') + '</p>' +
             '<button class="btn" id="publishBtn">' + (published ? '重新發佈' : '發佈課程') + '</button>'
           : (s.targets && !canPublish ? '<p class="hint" style="margin-top:10px">請先填齊上課日期、時間、地點並儲存，才能發佈。</p>' : ''));
       const btn = document.getElementById('publishBtn');
@@ -172,7 +173,7 @@
     try {
       const r = await App.api('publishCourse', { courseNo: no });
       document.getElementById('status').innerHTML = badge('已發佈');
-      App.toast('已發佈：新增報名 ' + r.newRegs + ' 筆，推播 ' + r.pushed + ' 則' + (r.failed ? '，失敗 ' + r.failed + ' 則' : ''));
+      App.toast('已發佈：推播 ' + r.pushed + ' 則' + (r.failed ? '，失敗 ' + r.failed + ' 則' : ''));
       loadPublish(no);
     } catch (e) {
       App.toast(e.message, true);

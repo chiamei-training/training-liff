@@ -38,6 +38,7 @@
     const c = r.course;
     const notes = [];
     if (r.autoSignup) notes.push('您原本未報名這門課，已自動補報名。');
+    if (r.leaveCancelled) notes.push('您原本已請假，簽到後已自動取消請假。');
     if (r.noCheckin) notes.push('您沒有簽到紀錄，請洽管理者確認。');
     app.innerHTML =
       '<div class="card result-card"><div class="result-icon ok">✓</div>' +

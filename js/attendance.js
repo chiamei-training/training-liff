@@ -66,6 +66,7 @@
       '<div id="rows"></div>' +
       '<div class="card"><h2>名單外人員</h2><p class="hint" style="margin:0 0 8px">沒有在報名表上、但有到場上課的人，輸入工號補登完成訓練。</p>' +
       '<div class="search"><input id="extraId" inputmode="numeric" placeholder="工號"><button class="btn small" id="extraBtn">補登</button></div></div>' +
+      '<a class="btn" href="writeback.html?no=' + encodeURIComponent(c.courseNo) + '">出勤確認完成，回寫 MIS</a>' +
       '<a class="btn secondary" href="attendance.html">選擇其他課程</a>' +
       '<div class="bulk-bar" id="bulkBar"></div>';
 

@@ -152,7 +152,8 @@
           info('截止時間', r.deadline) + '</dl>'
           : '<p class="hint" style="margin:0">尚未匯入報名表，請先按上方「匯入報名表」。</p>') +
         (published ? '<a class="btn secondary" href="qr-print.html?no=' + encodeURIComponent(no) + '">列印簽到／簽退 QR Code</a>' +
-          '<a class="btn secondary" href="attendance.html?no=' + encodeURIComponent(no) + '">出勤管理（補登）</a>' : '') +
+          '<a class="btn secondary" href="attendance.html?no=' + encodeURIComponent(no) + '">出勤管理（補登）</a>' +
+          '<a class="btn secondary" href="writeback.html?no=' + encodeURIComponent(no) + '">回寫 MIS</a>' : '') +
         (s.targets && canPublish
           ? '<p class="hint" style="margin-top:10px">' + (published
             ? '重新發佈只會通知尚未收過通知的人（例如之後才綁定 LINE 的人），並補上新匯入的指定人員。'

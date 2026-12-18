@@ -159,3 +159,11 @@ input:focus, textarea:focus, select:focus { outline: 2px solid var(--primary); b
 .bulk-ops { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .bulk-ops .btn { margin: 0; padding: 10px 4px; font-size: 15px; }
 .tabs .tab { font-size: 14px; padding: 8px 0; }
+/* 回寫 MIS */
+details { margin-top: 10px; }
+details summary { color: var(--primary); cursor: pointer; padding: 6px 0; font-size: 15px; }
+.wb-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 0; border-top: 1px solid #eef0f4; font-size: 15px; }
+.wb-row small { display: block; color: var(--muted); font-size: 13px; }
+.wb-job { padding: 8px 0; border-top: 1px solid #eef0f4; }
+.wb-job:first-of-type { border-top: 0; }
+.warn-card h2 { margin-top: 0; }
